@@ -1538,14 +1538,16 @@ ul{list-style:none;}
       var orgEl = document.getElementById('f-org');
       var msgEl = document.getElementById('f-msg');
       var typeVal = typeEl.value;
+      var msgVal = msgEl.value.trim();
       var data = {
         '이름': name,
         '연락처': phone,
         '이메일': email,
-        '문의 유형': typeVal
+        /* 접수 시트의 '문의내용' 칸이 본문으로 채워지도록 문의 내용을 문의 유형보다 먼저 보낸다 */
+        '문의 내용': msgVal || typeVal
       };
+      if (msgVal) data['문의 유형'] = typeVal;
       if (orgEl.value.trim()) data['소속 · 직함'] = orgEl.value.trim();
-      if (msgEl.value.trim()) data['문의 내용'] = msgEl.value.trim();
 
       if (submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '보내는 중입니다…'; }
 
