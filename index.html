@@ -1374,7 +1374,7 @@ ul{list-style:none;}
       </div>
 
       <div class="form-card">
-        <div class="demo-notice"><strong>디자인 시안 안내</strong> — 이 페이지는 12기 모집 랜딩페이지 HTML 시안입니다. 폼을 제출해도 실제 접수나 개인정보 수집은 이루어지지 않으며, 화면에서만 접수 완료가 표시됩니다. 실제 문의는 blockchain.info@postech.ac.kr 로 보내 주세요.</div>
+        <div class="demo-notice"><strong>개인정보 수집·이용 안내</strong> — 입력하신 성함·연락처·이메일은 포스텍 블록체인 및 디지털자산 전문가과정 12기 사전 문의·신청 응대 목적으로만 사용하며, 목적 달성 후 지체 없이 파기합니다.</div>
 
         <form id="applyForm" novalidate>
           <h3>사전 문의 · 신청서</h3>
@@ -1412,20 +1412,20 @@ ul{list-style:none;}
             </div>
             <label class="consent" for="f-consent">
               <input type="checkbox" id="f-consent" name="consent">
-              <span>문의 응대를 위해 성함·연락처·이메일 수집에 동의합니다. (본 시안에서는 실제로 수집되지 않습니다)</span>
+              <span>문의 응대를 위해 성함·연락처·이메일 수집에 동의합니다.</span>
             </label>
             <p class="form-error" id="formError" role="alert">필수 항목을 모두 입력하고 개인정보 수집에 동의해 주세요.</p>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-lg">사전 신청 · 문의 보내기 <span class="arrow" aria-hidden="true"></span></button>
-              <p>시안 제출 — 실제 접수는 이루어지지 않습니다.</p>
+              <p>제출하시면 담당자가 확인 후 안내드립니다.</p>
             </div>
           </div>
         </form>
 
         <div class="form-success" id="formSuccess" role="status" aria-live="polite">
           <div class="success-mark" aria-hidden="true"></div>
-          <h3>접수 완료 (시안)</h3>
-          <p>사전 문의·신청이 정상적으로 접수된 것으로 표시되었습니다.<br>본 페이지는 디자인 시안으로, 실제 접수는 이루어지지 않았습니다.</p>
+          <h3>접수 완료</h3>
+          <p>사전 문의·신청이 정상적으로 접수되었습니다.<br>담당자가 확인 후 안내드리겠습니다. 접수 확인 메일을 입력하신 이메일로 보내드렸습니다.</p>
           <ul class="success-detail">
             <li><span>성함</span><span id="s-name">—</span></li>
             <li><span>연락처</span><span id="s-phone">—</span></li>
@@ -1468,10 +1468,11 @@ ul{list-style:none;}
         Copyright &copy; 2026 포스텍 블록체인 및 디지털자산 전문가과정. All rights reserved.
       </div>
     </div>
-    <p class="footer-demo">본 페이지는 포스텍 블록체인 및 디지털자산 전문가과정 12기 모집 랜딩페이지 디자인 시안입니다. 수강료, 일정, 강사진 등 최종 운영 정보는 공식 안내를 확인해 주세요.</p>
+    <p class="footer-demo">수강료, 일정, 강사진 등 최종 운영 정보는 포스텍 공식 안내를 확인해 주세요.</p>
   </div>
 </footer>
 
+<script src="assets/intake.js"></script>
 <script>
 (function(){
   // header shadow on scroll
@@ -1501,10 +1502,12 @@ ul{list-style:none;}
     if (b) b.setAttribute('aria-expanded','true');
   }
 
-  // apply form (demo simulation)
+  // apply form (실제 접수 — 공용 Apps Script 웹앱 전송)
   var form = document.getElementById('applyForm');
   var success = document.getElementById('formSuccess');
   var errorBox = document.getElementById('formError');
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  var submitLabel = submitBtn ? submitBtn.innerHTML : '';
   if (form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
@@ -1514,6 +1517,7 @@ ul{list-style:none;}
       var consent = document.getElementById('f-consent').checked;
       var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       if (!name || !phone || !email || !consent || !emailOk){
+        errorBox.textContent = '필수 항목을 모두 입력하고 개인정보 수집에 동의해 주세요.';
         errorBox.classList.add('show');
         if (!name) document.getElementById('f-name').focus();
         else if (!phone) document.getElementById('f-phone').focus();
@@ -1521,14 +1525,49 @@ ul{list-style:none;}
         else document.getElementById('f-consent').focus();
         return;
       }
+      errorBox.textContent = '';
       errorBox.classList.remove('show');
-      document.getElementById('s-name').textContent = name;
-      document.getElementById('s-phone').textContent = phone;
-      document.getElementById('s-email').textContent = email;
-      document.getElementById('s-type').textContent = document.getElementById('f-type').value;
-      form.style.display = 'none';
-      success.classList.add('show');
-      success.scrollIntoView({behavior:'smooth', block:'center'});
+
+      if (!window.Intake || typeof window.Intake.send !== 'function'){
+        errorBox.textContent = '전송 모듈을 불러오지 못했습니다. 잠시 후 다시 시도해 주시거나 blockchain.info@postech.ac.kr 로 보내 주세요.';
+        errorBox.classList.add('show');
+        return;
+      }
+
+      var typeEl = document.getElementById('f-type');
+      var orgEl = document.getElementById('f-org');
+      var msgEl = document.getElementById('f-msg');
+      var typeVal = typeEl.value;
+      var data = {
+        '이름': name,
+        '연락처': phone,
+        '이메일': email,
+        '문의 유형': typeVal
+      };
+      if (orgEl.value.trim()) data['소속 · 직함'] = orgEl.value.trim();
+      if (msgEl.value.trim()) data['문의 내용'] = msgEl.value.trim();
+
+      if (submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '보내는 중입니다…'; }
+
+      window.Intake.send('postec-12', '사전 문의 · 신청', data).then(function(ok){
+        if (submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = submitLabel; }
+        if (!ok){
+          errorBox.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주시거나 blockchain.info@postech.ac.kr 로 보내 주세요.';
+          errorBox.classList.add('show');
+          return;
+        }
+        document.getElementById('s-name').textContent = name;
+        document.getElementById('s-phone').textContent = phone;
+        document.getElementById('s-email').textContent = email;
+        document.getElementById('s-type').textContent = typeVal;
+        form.style.display = 'none';
+        success.classList.add('show');
+        success.scrollIntoView({behavior:'smooth', block:'center'});
+      }).catch(function(){
+        if (submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = submitLabel; }
+        errorBox.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주시거나 blockchain.info@postech.ac.kr 로 보내 주세요.';
+        errorBox.classList.add('show');
+      });
     });
   }
   var resetBtn = document.getElementById('resetForm');
