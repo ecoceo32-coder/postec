@@ -161,13 +161,20 @@ ul{list-style:none;}
 .speaker-name{font-size:20px; font-weight:800; color:var(--ink); letter-spacing:-0.03em; line-height:1.3;}
 .speaker-aff{margin-top:6px; font-size:13.5px; font-weight:600; color:var(--magenta); line-height:1.55; letter-spacing:-0.01em;}
 .speaker-desc{margin-top:12px; font-size:13.5px; color:#63635d; line-height:1.65;}
-.committee{margin-top:44px; border:1px solid var(--line); background:#fff; padding:30px 34px; display:grid; grid-template-columns:auto 1fr; gap:28px 42px; align-items:start;}
-.committee-kicker{font-size:12px; font-weight:700; letter-spacing:0.2em; color:var(--gold); padding-top:6px;}
-.committee h3{font-size:22px; font-weight:800; color:var(--ink); letter-spacing:-0.03em;}
-.committee-members{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px 10px;}
-.committee-members li{font-size:14px; font-weight:600; color:#3c3c39; border:1px solid var(--line); background:var(--paper-2); padding:7px 13px;}
-.committee-members li em{font-style:normal; font-weight:500; color:var(--muted); margin-left:6px;}
-.committee-note{margin-top:14px; font-size:14px; color:#63635d; line-height:1.7;}
+.committee{margin-top:44px; border:1px solid var(--line); background:#fff; padding:34px 34px 36px;}
+.committee-kicker{font-size:12px; font-weight:700; letter-spacing:0.2em; color:var(--gold);}
+.committee h3{margin-top:8px; font-size:22px; font-weight:800; color:var(--ink); letter-spacing:-0.03em;}
+.committee-note{margin-top:10px; max-width:760px; font-size:14px; color:#63635d; line-height:1.7;}
+.committee-grid{margin-top:26px; display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
+.committee-card{border:1px solid var(--line); background:#fff; overflow:hidden; display:flex; flex-direction:column; transition:border-color .25s, transform .25s, box-shadow .25s;}
+.committee-card:hover{border-color:var(--gold); transform:translateY(-4px); box-shadow:var(--shadow);}
+.committee-card.is-chair{border-color:var(--gold);}
+.committee-photo{position:relative; aspect-ratio:1/1; overflow:hidden; background:#EDEDEA; border-bottom:1px solid var(--line-soft);}
+.committee-photo img{width:100%; height:100%; object-fit:cover; object-position:top center; filter:grayscale(1) contrast(1.02); transition:transform .6s ease;}
+.committee-card:hover .committee-photo img{transform:scale(1.035);}
+.committee-body{padding:16px 16px 18px;}
+.committee-name{font-size:18px; font-weight:800; color:var(--ink); letter-spacing:-0.03em; line-height:1.3;}
+.committee-role{margin-top:5px; font-size:12.5px; font-weight:600; color:var(--magenta); line-height:1.5; letter-spacing:-0.01em;}
 
 /* ---------- host / sponsors ---------- */
 .host-board{border-top:2px solid var(--ink); border-bottom:1px solid var(--line);}
@@ -177,6 +184,11 @@ ul{list-style:none;}
 .host-label span{display:block; font-size:11px; font-weight:600; letter-spacing:0.16em; color:var(--gold); margin-top:2px;}
 .host-value{font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-0.02em; line-height:1.6;}
 .host-value small{display:block; font-size:13.5px; font-weight:500; color:var(--muted); margin-top:4px;}
+.host-value:has(.host-brand){display:flex; flex-wrap:wrap; align-items:center; gap:14px 34px;}
+.host-brand{display:inline-flex; align-items:center; gap:16px; min-width:0;}
+.host-logo{flex:none; height:44px; width:auto; object-fit:contain;}
+.host-logo-bct{height:40px;}
+.host-brand-text{display:block; min-width:0;}
 .sponsor-grid{display:flex; flex-wrap:wrap; gap:9px;}
 .sponsor-grid li{font-size:14px; font-weight:600; color:#3c3c39; background:#fff; border:1px solid var(--line); padding:8px 15px; letter-spacing:-0.01em;}
 
@@ -347,7 +359,7 @@ ul{list-style:none;}
   .benefit-grid{grid-template-columns:1fr; gap:48px;}
   .irday-grid{grid-template-columns:1fr; gap:40px;}
   .apply-wrap{grid-template-columns:1fr; gap:44px;}
-  .committee{grid-template-columns:1fr; gap:16px;}
+  .committee-grid{grid-template-columns:repeat(3,1fr);}
 }
 @media (max-width:760px){
   body{font-size:15px;}
@@ -392,6 +404,13 @@ ul{list-style:none;}
   .speaker-aff{font-size:11.5px; margin-top:4px;}
   .speaker-desc{font-size:11.5px; margin-top:8px; line-height:1.55;}
   .committee{margin-top:32px; padding:24px 20px;}
+  .committee-grid{margin-top:20px; grid-template-columns:repeat(2,1fr); gap:12px 10px;}
+  .committee-body{padding:12px 12px 15px;}
+  .committee-name{font-size:15.5px;}
+  .committee-role{font-size:11.5px; margin-top:4px;}
+  .host-brand{gap:12px;}
+  .host-logo{height:34px;}
+  .host-logo-bct{height:32px;}
   .host-row{grid-template-columns:1fr; gap:8px; padding:20px 0;}
   .sponsor-grid li{font-size:12.5px; padding:6px 10px;}
   .cur-part{margin-top:40px;}
@@ -747,15 +766,53 @@ ul{list-style:none;}
         <h3>운영위원회</h3>
         <p class="committee-note">강사진 추천·선정, 강의 운영 체계, 참가자 모집, 교육 현장 운영, 포스텍 총동창회와의 커뮤니케이션 및 IR Day를 총괄합니다.</p>
       </div>
-      <div>
-        <ul class="committee-members">
-          <li>홍원기 <em>운영위원장</em></li>
-          <li>우종수 <em>포스텍 CCBR 공동센터장</em></li>
-          <li>장민 <em>뉴프라미스랩스 대표</em></li>
-          <li>정주필 <em>블록체인투데이 대표</em></li>
-          <li>배필효 <em>블록체인투데이 부사장</em></li>
-        </ul>
-      </div>
+      <ul class="committee-grid">
+        <li class="committee-card is-chair">
+          <div class="committee-photo">
+            <img src="speakers/hong_wongee.jpg" alt="홍원기 운영위원장" width="900" height="900" loading="lazy">
+          </div>
+          <div class="committee-body">
+            <h4 class="committee-name">홍원기</h4>
+            <p class="committee-role">운영위원장</p>
+          </div>
+        </li>
+        <li class="committee-card">
+          <div class="committee-photo">
+            <img src="speakers/woo_jongsu.jpg" alt="우종수 포스텍 CCBR 공동센터장" width="900" height="900" loading="lazy">
+          </div>
+          <div class="committee-body">
+            <h4 class="committee-name">우종수</h4>
+            <p class="committee-role">포스텍 CCBR 공동센터장</p>
+          </div>
+        </li>
+        <li class="committee-card">
+          <div class="committee-photo">
+            <img src="speakers/jang_min.jpg" alt="장민 뉴프라미스랩스 대표" width="900" height="900" loading="lazy">
+          </div>
+          <div class="committee-body">
+            <h4 class="committee-name">장민</h4>
+            <p class="committee-role">뉴프라미스랩스 대표</p>
+          </div>
+        </li>
+        <li class="committee-card">
+          <div class="committee-photo">
+            <img src="speakers/jung_jupil.jpg" alt="정주필 블록체인투데이 대표" width="900" height="900" loading="lazy">
+          </div>
+          <div class="committee-body">
+            <h4 class="committee-name">정주필</h4>
+            <p class="committee-role">블록체인투데이 대표</p>
+          </div>
+        </li>
+        <li class="committee-card">
+          <div class="committee-photo">
+            <img src="speakers/bae_pilhyo.jpg" alt="배필효 블록체인투데이 부사장" width="900" height="900" loading="lazy">
+          </div>
+          <div class="committee-body">
+            <h4 class="committee-name">배필효</h4>
+            <p class="committee-role">블록체인투데이 부사장</p>
+          </div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -771,11 +828,25 @@ ul{list-style:none;}
     <div class="host-board">
       <div class="host-row">
         <div class="host-label">주최<span>HOST</span></div>
-        <div class="host-value">포스텍 크립토블록체인연구센터 (CCBR)<small>POSTECH Center for Crypto Blockchain Research</small></div>
+        <div class="host-value">
+          <span class="host-brand">
+            <img class="host-logo" src="assets/logo_postech_ccbr.png" alt="포스텍 블록체인 및 디지털자산 전문가 과정 로고" width="482" height="114" loading="lazy">
+            <span class="host-brand-text">포스텍 크립토블록체인연구센터 (CCBR)<small>POSTECH Center for Crypto Blockchain Research</small></span>
+          </span>
+        </div>
       </div>
       <div class="host-row">
         <div class="host-label">주관<span>ORGANIZER</span></div>
-        <div class="host-value">포스텍 크립토블록체인연구센터 (CCBR) · 블록체인투데이</div>
+        <div class="host-value">
+          <span class="host-brand">
+            <img class="host-logo" src="assets/logo_postech_ccbr.png" alt="포스텍 블록체인 및 디지털자산 전문가 과정 로고" width="482" height="114" loading="lazy">
+            <span class="host-brand-text">포스텍 크립토블록체인연구센터 (CCBR)</span>
+          </span>
+          <span class="host-brand">
+            <img class="host-logo host-logo-bct" src="assets/logo_blockchaintoday.png" alt="블록체인투데이 로고" width="251" height="72" loading="lazy">
+            <span class="host-brand-text">블록체인투데이</span>
+          </span>
+        </div>
       </div>
       <div class="host-row">
         <div class="host-label">후원<span>SPONSORS</span></div>
