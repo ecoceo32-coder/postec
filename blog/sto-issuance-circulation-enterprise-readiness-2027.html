@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기업 재무·IR 팀을 위한 토큰증권(STO) 발행·유통 준비 가이드: 2027년 제도 시행 전 구조 설계 체크리스트 | 블로그 — 포스텍 블록체인 및 디지털자산 전문가과정</title>
+<meta name="description" content="2027년 2월 4일 토큰증권 제도 시행을 앞두고 기업 재무·IR 팀이 먼저 확인해야 할 구조 설계 항목을 정리했습니다. 개정 전자증권법·자본시장법의 시행 일정과 토큰증권 협의체·하위법규 입법예고 현황, 토큰증권과 기존 증권의 공통점과 차이, 발행인계좌관리기관 등록과 기존 계좌관리기관 협업·조각투자 스몰라이선스의 비교, 증권신고서·공시·회계·투자자 모집 체크리스트, 장외거래소 유통과 일반투자자 거래한도, 그리고 2027년 3월 17일 개강하는 포스텍 블록체인 및 디지털자산 전문가과정 12기의 관련 회차를 안내합니다.">
+<meta name="keywords" content="토큰증권, STO, 토큰증권 발행, 토큰증권 유통, 전자증권법, 자본시장법, 발행인계좌관리기관, 장외거래소, 투자계약증권, 비금전신탁수익증권, 조각투자, 증권신고서, 분산원장, 2027 토큰증권, 포스텍 블록체인 전문가과정, 포스텍 12기">
+<meta name="author" content="포스텍 블록체인 및 디지털자산 전문가과정 운영사무국">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://postec.ai.kr/blog/sto-issuance-circulation-enterprise-readiness-2027.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://postec.ai.kr/blog/sto-issuance-circulation-enterprise-readiness-2027.html">
+<meta property="og:site_name" content="포스텍 블록체인 및 디지털자산 전문가과정 12기">
+<meta property="og:title" content="기업 재무·IR 팀을 위한 토큰증권(STO) 발행·유통 준비 가이드: 2027년 제도 시행 전 구조 설계 체크리스트">
+<meta property="og:description" content="2027년 2월 4일 시행 예정인 토큰증권 제도. 발행 구조 세 갈래 비교, 증권신고서·공시·회계·IR 체크리스트, 장외거래소 유통과 거래한도, 포스텍 12기 관련 회차 안내.">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-24T12:10:00+09:00">
+<meta property="article:modified_time" content="2026-12-24T12:10:00+09:00">
+<meta property="article:section" content="디지털자산 · STO · 발행·유통">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기업 재무·IR 팀을 위한 토큰증권(STO) 발행·유통 준비 가이드: 2027년 제도 시행 전 구조 설계 체크리스트">
+<meta name="twitter:description" content="토큰증권 제도 시행 일정, 발행 구조 비교, 재무·IR 체크리스트, 장외거래소 유통과 거래한도, 포스텍 12기 관련 회차.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/blog.css?v=20261224a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "기업 재무·IR 팀을 위한 토큰증권(STO) 발행·유통 준비 가이드: 2027년 제도 시행 전 구조 설계 체크리스트",
+  "description": "2027년 2월 4일 토큰증권 제도 시행을 앞두고 기업 재무·IR 팀이 먼저 확인해야 할 구조 설계 항목을 정리했습니다. 개정 전자증권법·자본시장법의 시행 일정과 토큰증권 협의체·하위법규 입법예고 현황, 토큰증권과 기존 증권의 공통점과 차이, 발행인계좌관리기관 등록과 기존 계좌관리기관 협업·조각투자 스몰라이선스의 비교, 증권신고서·공시·회계·투자자 모집 체크리스트, 장외거래소 유통과 일반투자자 거래한도, 그리고 2027년 3월 17일 개강하는 포스텍 블록체인 및 디지털자산 전문가과정 12기의 관련 회차를 안내합니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-24T12:10:00+09:00",
+  "dateModified": "2026-12-24T12:10:00+09:00",
+  "author": {
+    "@type": "Organization",
+    "name": "포스텍 블록체인 및 디지털자산 전문가과정 운영사무국",
+    "url": "https://postec.ai.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "포스텍 크립토블록체인연구센터(CCBR)",
+    "url": "https://blockchain.postech.ac.kr"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://postec.ai.kr/blog/sto-issuance-circulation-enterprise-readiness-2027.html"
+  },
+  "articleSection": "디지털자산 · STO · 발행·유통",
+  "keywords": [ "토큰증권", "STO", "토큰증권 발행", "토큰증권 유통", "전자증권법", "자본시장법", "발행인계좌관리기관", "장외거래소", "증권신고서", "포스텍 블록체인 전문가과정" ],
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "토큰증권(STO) 제도는 언제 시행되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개정 전자증권법(법률 제21318호)과 자본시장법(법률 제21324호)이 2026년 1월 15일 국회 본회의를 통과해 2월 3일 공포됐고, 토큰증권 관련 핵심 규정은 2027년 2월 4일 시행 예정입니다. 투자계약증권에 자본시장법을 전부 적용하는 개정 규정은 2026년 2월 3일부터 이미 시행 중입니다. 하위법규는 2026년 10월 2일부터 11월 11일까지 입법예고를 거쳤으며 최종 확정 내용은 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "토큰증권을 발행하려면 증권신고서를 내야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "토큰증권은 자본시장법상 증권이므로 공모로 투자자를 모집하려면 증권신고서를 제출하고 공시 의무를 이행해야 합니다. 투자계약증권은 모집 금액과 관계없이 증권신고서 제출 대상입니다. 투자중개업 인가 없이 토큰증권 중개 영업을 하면 무인가 영업으로 법 위반이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "발행인계좌관리기관으로 직접 등록하려면 어떤 요건이 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 10월 입법예고안 기준으로 최저자기자본 40억 원, 계좌관리 전문인력 1명, 내부통제 전문인력 1명, 전산 전문인력 2명과 전산·보안 설비, 이해상충 관리체계 등을 갖춰 등록해야 합니다. 등록 후 6개월 이내에 업무를 시작하고 최저자기자본의 70% 이상을 유지해야 하며, 관리 계좌의 초과분 해소를 위한 적립금도 요구됩니다. 자기 발행 증권만 분산원장으로 관리할 수 있고, 분산원장은 전자등록기관 외 2개 이상의 계좌관리기관이 함께 참여해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일반투자자는 토큰증권을 얼마까지 거래할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자본시장법 시행령 개정안은 일반투자자의 거래한도를 장외거래소별 연간 순매수 금액(총매수 금액에서 총매도 금액을 뺀 금액) 기준 1억 원으로 정했습니다. 이는 입법예고안이므로 최종 시행령에서 달라질 수 있습니다. 장외거래소는 투자자별 순매수 금액을 상시 집계·관리할 수 있는 시스템과 운영체계를 갖춰야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "포스텍 12기에서는 STO 발행·유통 실무를 다루나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "포스텍 블록체인 및 디지털자산 전문가과정 12기 공개 커리큘럼에는 4회(4.07) 디지털금융의 미래와 STO, RWA(김종협 파라메타 대표), 5회(4.14) 스테이블코인(박재현), 6회(4.21) 온체인 데이터(주기영), 7회(4.28) 글로벌 디지털자산 시장(스티브 영 킴), 11회(5.26) 디지털자산 커스터디(조진석), 13회(6.02) 새로운 법체계(구태언) 회차가 있습니다. 12회차 워크숍·IR Day(2027년 5월 28일 금요일 오후 2~6시)는 후원사 VC 3인 심사로 발표가 진행됩니다. 일정과 장소, 수료 조건, 수강료 문의 방법은 본문에서 안내합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://postec.ai.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://postec.ai.kr/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "기업 재무·IR 팀을 위한 토큰증권(STO) 발행·유통 준비 가이드", "item": "https://postec.ai.kr/blog/sto-issuance-circulation-enterprise-readiness-2027.html" }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<a class="skip" href="#main" style="position:absolute; left:-9999px; top:0;">본문 바로가기</a>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="포스텍 블록체인 및 디지털자산 전문가과정 12기">
+      <span class="brand-word">POSTECH</span>
+      <span class="brand-sub">블록체인 및 디지털자산 전문가과정</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../#about">소개</a>
+      <a href="../#outcomes">수료 후</a>
+      <a href="../#faculty">강사진</a>
+      <a href="../#curriculum">커리큘럼</a>
+      <a href="../#irday">IR Day</a>
+      <a href="../#benefits">수료 특전</a>
+      <a href="../#guide">교육 안내</a>
+      <a href="../#faq">FAQ</a>
+      <a href="./" class="is-current" aria-current="page">블로그</a>
+    </nav>
+    <a class="btn btn-primary btn-small header-cta" href="../#apply">12기 사전 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <header class="bl-art-head">
+    <div class="container">
+      <nav class="bl-crumb" aria-label="현재 위치">
+        <a href="../">홈</a><span class="sep" aria-hidden="true">/</span>
+        <a href="./">블로그</a><span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">토큰증권(STO) 발행·유통 준비 가이드</span>
+      </nav>
+      <p class="eyebrow">Insight 04 — 디지털자산 · STO · 발행·유통</p>
+      <h1 class="bl-art-title">기업 재무·IR 팀을 위한 토큰증권(STO) 발행·유통 준비 가이드<span class="bl-art-sub">: 2027년 제도 시행 전 구조 설계 체크리스트</span></h1>
+      <p class="bl-art-deck">
+        2027년 2월 4일, 토큰증권은 “새 증권”이 아니라 “증권을 발행하는 새 방식”으로 제도권에 들어옵니다.
+        법은 이미 통과됐고 하위법규는 입법예고를 거쳤습니다. 남은 것은 시행령 확정과 인프라 인가인데,
+        구조 설계는 그 전에 끝내야 하는 일입니다. 재무·IR 팀이 먼저 확인할 항목을 순서대로 정리했습니다.
+      </p>
+      <p class="bl-art-meta">
+        <span>포스텍 블록체인 및 디지털자산 전문가과정 운영사무국</span>
+        <span>2026. 12. 24</span>
+        <span>약 12분 읽기</span>
+      </p>
+      <nav class="bl-toc" aria-label="이 글의 목차">
+        <p class="bl-toc__k">이 글에서 다루는 것</p>
+        <ol>
+          <li><a href="#q1">토큰증권 제도는 지금 어디까지 왔나요?</a></li>
+          <li><a href="#q2">토큰증권은 기존 전자증권과 무엇이 같고 무엇이 다른가요?</a></li>
+          <li><a href="#q3">발행 구조는 어떻게 설계해야 하나요?</a></li>
+          <li><a href="#q4">발행 단계에서 재무·IR 팀은 무엇을 준비해야 하나요?</a></li>
+          <li><a href="#q5">유통 구조와 거래 한도는 어떻게 확인하나요?</a></li>
+          <li><a href="#q6">포스텍 12기 12주 커리큘럼은 STO 준비를 어떻게 다루나요?</a></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bl-art" aria-label="본문">
+    <div class="container bl-art__grid">
+      <article class="bl-body">
+
+        <div class="bl-tldr">
+          <p class="bl-tldr__k">핵심 요약 — 한눈에 보기</p>
+          <ul>
+            <li>개정 전자증권법(법률 제21318호)과 자본시장법(법률 제21324호)은 2026년 1월 15일 국회 본회의를 통과해 2월 3일 공포됐고, 토큰증권 관련 핵심 규정은 <strong>2027년 2월 4일 시행 예정</strong>입니다. 하위법규는 2026년 10월 2일~11월 11일 입법예고를 거쳤습니다.</li>
+            <li>토큰증권은 자본시장법상 <strong>증권의 형식</strong>입니다. 본질은 기존 증권과 같아 공시·인가·불공정거래 규제가 그대로 적용되고, 전자등록된 증권은 디지털자산 거래소가 아니라 <strong>증권사와 인가받은 장외거래소</strong>에서 거래됩니다.</li>
+            <li>발행 경로는 <strong>발행인계좌관리기관 직접 등록</strong>(최저자기자본 40억 원 등), <strong>기존 계좌관리기관(증권사·은행) 협업</strong>, <strong>조각투자 발행 스몰라이선스</strong>(비금전신탁 수익증권 투자중개업, 최저자기자본 10억 원 또는 5억 원)로 나뉩니다. 발행 대상과 자금 규모에 맞춰 진입 경로를 먼저 정해야 합니다.</li>
+            <li>공모로 투자자를 모집하면 <strong>증권신고서 제출·공시 의무</strong>가 생기고, 인가 없이 중개하면 무인가 영업입니다. 재무·IR 팀은 증권성 판단, 공시·IR 자료, 회계·세무, 투자자 모집 경로를 같은 표에서 점검해야 합니다.</li>
+            <li>포스텍 블록체인 및 디지털자산 전문가과정 12기는 <strong>2027년 3월 17일(수)~6월 9일(수), 매주 수요일(8회차는 5월 6일 목요일), 한국컨퍼런스센터 9층</strong>에서 열립니다. 4회 STO·RWA, 5회 스테이블코인, 6회 온체인 데이터, 11회 커스터디, 13회 법체계 회차와 5월 28일 워크숍·IR Day가 이어집니다.</li>
+          </ul>
+        </div>
+
+        <p>
+          2027년 사업계획을 세우는 재무·IR 팀의 목차에는 새로운 항목이 하나 늘었습니다.
+          “우리 회사의 자산이나 사업을 토큰증권으로 발행할 수 있는가, 한다면 언제·어떤 구조로 하는가.”
+          금융위원회는 토큰증권을 블록체인 기반 분산원장을 증권계좌부로 이용해 발행·관리되는 증권으로 정의하고,
+          그 본질은 자본시장법상 증권이므로 금융투자업·공시·장외거래 규정이 모두 적용된다고 밝혀 왔습니다.
+        </p>
+        <p>
+          이 글은 상장사와 중견·중소 기업의 재무·IR·법무 담당자가 제도 시행 전에 확인해야 할 구조 설계 항목을 정리합니다.
+          2026년 12월까지 공개된 법률·입법예고안·금융위원회 발표를 기준으로 시행 일정, 발행 구조, 재무·IR 체크리스트, 장외거래소 유통과 거래 한도를 다루고,
+          마지막으로 이 질문을 현업 강사에게 직접 듣는 포스텍 블록체인 및 디지털자산 전문가과정 12기의 관련 회차와 지원 방법을 안내합니다.
+          법률·회계·세무 판단이 필요한 사안은 변호사·회계사 등 전문가의 검토를 함께 받아야 하며, 하위법규의 최종 확정 내용은 시행 전에 다시 확인해야 합니다.
+        </p>
+
+        <h2 id="q1">토큰증권 제도는 지금 어디까지 왔나요?</h2>
+        <p>
+          제도화의 출발점은 법 통과입니다. 개정 전자증권법과 자본시장법은 2026년 1월 15일 국회 본회의를 통과해 2월 3일 공포됐고,
+          핵심 규정은 공포 후 1년이 지난 <strong>2027년 2월 4일</strong> 시행됩니다.
+          투자계약증권에 자본시장법을 전부 적용하는 개정 규정은 2026년 2월 3일부터 이미 시행 중입니다.
+        </p>
+        <p>
+          금융위원회는 2026년 3월 4일 민·관 합동 <strong>토큰증권 협의체</strong>를 출범시켜 기술·인프라, 발행, 유통, 결제 4개 분과를 운영해 왔고,
+          9월 4일 3차 회의에서 <strong>토큰증권 정책방향</strong>을 발표했습니다.
+          이어 10월 2일부터 11월 11일까지 자본시장법 시행령, 전자증권법 시행령, 금융투자업규정, 증권의 발행 및 공시 등에 관한 규정, 전자등록업규정 개정안을 입법예고했습니다.
+          이 가운데 전자증권법 하위법규는 토큰증권화가 가능한 증권의 범위, 분산원장의 요건, 발행인계좌관리기관의 등록요건을 정하고,
+          자본시장법 하위법규는 장외거래소 체계와 일반투자자 거래한도를 정합니다.
+        </p>
+        <p>
+          다만 <strong>시행일과 실제 거래 개시는 별개</strong>라는 점을 기억해야 합니다. 2026년 12월 17일 언론 보도에 따르면
+          장외거래소인 KDX와 넥스체인지는 8월 10일 금융위원회에 본인가를 신청한 뒤 결과를 기다리고 있고,
+          금융감독원은 12월 16~18일 KDX에 대한 현장검사를 진행했습니다.
+          비금전신탁수익증권의 발행 근거를 담은 자본시장법 후속 개정안 공청회가 12월 17일 열리지 못했다는 보도도 나왔습니다.
+          시행일 매출을 전제로 인력과 마케팅 비용을 미리 확정하는 계획은 신중해야 합니다.
+        </p>
+
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr>
+                <th scope="col">시점</th>
+                <th scope="col">확인된 내용</th>
+                <th scope="col">재무·IR 팀의 확인 사항</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">2026. 1. 15</th>
+                <td>전자증권법·자본시장법 개정안 국회 본회의 통과</td>
+                <td>적용 법률과 시행일(2027. 2. 4 예정)을 내부 보고서에 반영</td>
+              </tr>
+              <tr>
+                <th scope="row">2026. 2. 3</th>
+                <td>법률 공포. 투자계약증권에 자본시장법 전부 적용은 이날부터 시행</td>
+                <td>투자계약증권을 이미 다루고 있다면 공시·인가 기준 재점검</td>
+              </tr>
+              <tr>
+                <th scope="row">2026. 3. 4</th>
+                <td>토큰증권 협의체 출범(기술·인프라, 발행, 유통, 결제 4개 분과)</td>
+                <td>제도 설계 논의 방향을 분기별로 모니터링</td>
+              </tr>
+              <tr>
+                <th scope="row">2026. 9. 4</th>
+                <td>토큰증권 협의체 3차 회의, 토큰증권 정책방향 발표</td>
+                <td>발행·유통 분리, 거래한도 등 사업 구조에 미치는 영향 검토</td>
+              </tr>
+              <tr>
+                <th scope="row">2026. 10. 2~11. 11</th>
+                <td>전자증권법·자본시장법 하위법규 개정안 입법예고</td>
+                <td>발행인계좌관리기관 요건, 분산원장 요건, 거래한도 비교 검토</td>
+              </tr>
+              <tr>
+                <th scope="row">2026. 12</th>
+                <td>KDX·넥스체인지 본인가 대기, 금감원 현장검사 보도</td>
+                <td>거래 개시 시점을 시행일과 분리해 시나리오 작성</td>
+              </tr>
+              <tr>
+                <th scope="row">2027. 2. 4</th>
+                <td>토큰증권 제도 시행 예정</td>
+                <td>시행령·감독규정 확정본으로 최종 구조 점검</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bl-hint">표는 금융위원회 보도자료와 2026년 12월 언론 보도를 정리한 것입니다. 시행령·감독규정의 최종 내용은 확정 전에 달라질 수 있습니다.</p>
+
+        <h2 id="q2">토큰증권은 기존 전자증권과 무엇이 같고 무엇이 다른가요?</h2>
+        <p>
+          토큰증권은 새로운 종류의 증권이 아니라, 증권의 정보를 블록체인 같은 <strong>분산원장</strong>에 기재·관리하는 형식입니다.
+          개정 전자증권법은 분산원장을 법적 효력이 있는 증권 계좌부(전자등록계좌부)로 인정합니다.
+          그렇기 때문에 채무증권·지분증권·수익증권·투자계약증권 등 기존 증권에 관한 자본시장법 규제가 그대로 적용됩니다.
+          공모하면 증권신고서를 내야 하고, 인가 없이 중개하면 무인가 영업이며, 불공정거래 규제도 똑같이 적용됩니다.
+        </p>
+        <p>
+          다른 점은 발행·관리의 방식과 유통 경로입니다. 전자등록된 증권은 디지털자산 거래소가 아니라 증권사와 인가받은 장외거래소에서 거래됩니다.
+          2026년 10월 입법예고안은 토큰증권화가 가능한 증권의 범위에 조각투자증권(비금전신탁수익증권, 투자계약증권)뿐 아니라 주식·채권·펀드 등 기존 정형증권도 포함했습니다.
+          즉 부동산·음원·미술품 같은 자산을 쪼개는 조각투자만의 이야기가 아니라, 회사가 이미 발행하는 증권의 형식을 바꾸는 선택지가 열린 것입니다.
+        </p>
+
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">기존 전자증권(중앙 집중형)</th>
+                <th scope="col">토큰증권(분산원장 이용)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">법적 성격</th>
+                <td>전자등록된 자본시장법상 증권</td>
+                <td>동일. 증권의 ‘형식’이 토큰증권일 뿐 규제는 같음</td>
+              </tr>
+              <tr>
+                <th scope="row">권리 기록</th>
+                <td>전자등록기관이 관리하는 전자등록계좌부</td>
+                <td>분산원장을 전자등록계좌부로 인정(전자증권법 제2조)</td>
+              </tr>
+              <tr>
+                <th scope="row">발행 주체</th>
+                <td>발행인은 전자등록기관을 통해 등록</td>
+                <td>기존 방식 외에 발행인계좌관리기관 등록으로 직접 계좌 관리 가능(전자증권법 제19조의2)</td>
+              </tr>
+              <tr>
+                <th scope="row">유통 시장</th>
+                <td>거래소 또는 장외거래</td>
+                <td>증권사·인가받은 장외거래소. 다자간 장외거래 근거는 자본시장법 제166조</td>
+              </tr>
+              <tr>
+                <th scope="row">공시·인가</th>
+                <td>증권신고서·공시, 금융투자업 인가 적용</td>
+                <td>동일. 인가 없는 중개는 무인가 영업</td>
+              </tr>
+              <tr>
+                <th scope="row">실무상 주의</th>
+                <td>전자등록 절차</td>
+                <td>분산원장 참여자 요건, 스마트컨트랙트, 요건 미달 시 전자증권 전환 리스크</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bl-hint">표는 개정 전자증권법·자본시장법과 2026년 10월 입법예고안을 기준으로 정리한 것입니다.</p>
+
+        <h2 id="q3">발행 구조는 어떻게 설계해야 하나요?</h2>
+        <p>
+          발행 구조를 정할 때 첫 질문은 “누가 고객 계좌를 관리할 것인가”입니다.
+          기존에는 증권사·은행 등 금융회사만 계좌관리기관이 될 수 있었지만, 개정 전자증권법은 토큰증권에 한해
+          <strong>발행인계좌관리기관</strong> 제도를 도입해 발행인이 직접 분산원장으로 자기 발행 증권의 고객계좌를 관리할 수 있게 했습니다.
+          반대로 이미 계좌관리기관인 증권사·은행과 협업하거나, 조각투자 발행 스몰라이선스를 받아 계좌관리기관 자격을 갖는 길도 있습니다.
+        </p>
+
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">발행인계좌관리기관 직접 등록</th>
+                <th scope="col">기존 계좌관리기관(증권사·은행) 협업</th>
+                <th scope="col">조각투자 발행 스몰라이선스</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">근거·성격</th>
+                <td>전자증권법 제19조의2. 발행인이 직접 고객계좌 관리</td>
+                <td>이미 계좌관리기관인 금융회사의 인프라를 활용</td>
+                <td>비금전신탁 수익증권 투자중개업 인가(2-14-1·2-14-2)</td>
+              </tr>
+              <tr>
+                <th scope="row">자본 요건</th>
+                <td>최저자기자본 40억 원(입법예고안). 등록 후 70% 이상 유지</td>
+                <td>금융회사 자체 요건에 따름</td>
+                <td>10억 원(일반투자자 대상 2-14-1), 5억 원(전문투자자 대상 2-14-2)</td>
+              </tr>
+              <tr>
+                <th scope="row">인력·설비</th>
+                <td>계좌관리 1명, 내부통제 1명, 전산 2명 이상과 전산·보안 설비, 이해상충 관리체계</td>
+                <td>별도 등록 불필요. 협업 계약으로 역할·책임 분담</td>
+                <td>인가 요건에 따름. 이 인가를 받으면 별도 등록 없이 계좌관리기관 자격 발생</td>
+              </tr>
+              <tr>
+                <th scope="row">가능한 범위</th>
+                <td>자기가 발행한 증권만 관리</td>
+                <td>협업 범위에 따라 여러 발행인의 증권 관리</td>
+                <td>기초자산을 확보해 수익증권을 발행·주선·판매</td>
+              </tr>
+              <tr>
+                <th scope="row">부담·기간</th>
+                <td>등록 후 6개월 이내 업무 개시, 초과분 해소 적립금(발행가액 총액의 1%와 40억 원 중 작은 금액) 등 자체 역량 필요</td>
+                <td>구축 부담은 낮지만 수수료·협상력·의존도가 생김</td>
+                <td>인가 후 한국예탁결제원과 시스템 연계 등 인프라 구비 필요</td>
+              </tr>
+              <tr>
+                <th scope="row">적합한 상황</th>
+                <td>반복 발행 계획이 있고 자체 계좌·고객 데이터 관리가 핵심일 때</td>
+                <td>첫 발행이거나 발행 건수가 제한적일 때</td>
+                <td>조각투자 상품을 직접 발행·주선하는 핀테크·플랫폼 사업자</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bl-hint">표는 2026년 10월 입법예고안과 금융위원회 정책방향을 기준으로 정리한 것입니다. 최종 요건은 시행령 확정 시 달라질 수 있습니다.</p>
+
+        <p>
+          발행인이 직접 등록하든 증권사와 협업하든, 토큰증권 발행에 쓰는 분산원장 자체가 요건을 충족해야 합니다.
+          입법예고안 기준으로 분산원장은 전자등록기관 외에 <strong>2개 이상의 계좌관리기관</strong>(발행인계좌관리기관 포함)이 참여자로 구성되어야 하고,
+          3개 이상의 독립된 기관이 합의에 참여하는 노드로 이뤄져야 하며, 단일 기관이 합의·검증 지분의 50% 이상을 가질 수 없습니다.
+          전자등록을 위한 분산원장 이용에 직접적인 대가를 지급하는 것도 금지됩니다.
+          표준요건 가이드라인은 증권 종목당 하나의 스마트컨트랙트를 배포하고, 컴파일 코드가 적합성 평가본과 일치하도록 하는 등 40개의 세부 요건과 4단계 적합성 평가 절차를 제시합니다.
+        </p>
+        <ul class="bl-list">
+          <li><strong>참여자 구성</strong> — 전자등록기관과 2개 이상의 계좌관리기관이 함께 참여해야 하며, 발행인계좌관리기관이 홀로 운영하는 구조는 허용되지 않습니다.</li>
+          <li><strong>요건 미달의 효과</strong> — 요건을 갖추지 못하면 해당 분산원장은 그 시점부터 부적합 전자등록계좌부가 되어 신규 전자등록이 정지되고, 일정 기간 내 복구하지 못하면 전자증권으로 전환해야 합니다. 컨소시엄 구성원 한 곳의 이탈만으로도 요건이 무너질 수 있어 계약 단계에서 탈퇴 제한·지분 승계·대체 참여자 확보 절차를 정해야 합니다.</li>
+          <li><strong>기술 요건</strong> — 예탁결제원은 Hyperledger Besu, Hyperledger Fabric, Avalanche와 연계 가능하도록 플랫폼을 구축 중이며, 그 밖의 기술은 사전 협의가 필요합니다. 스마트컨트랙트 변경 시 사전 통보와 영향도 평가를 거쳐야 합니다.</li>
+          <li><strong>적합성 평가</strong> — 분산원장 연계 신청, 서류심사, 연계기능테스트, 운영 연계의 4단계로 진행되고 증빙서류 18종이 요구됩니다. 평가 완료된 분산원장을 이용하려는 계좌관리기관은 전자등록일의 4주 전까지 통지해야 합니다.</li>
+        </ul>
+
+        <h2 id="q4">발행 단계에서 재무·IR 팀은 무엇을 준비해야 하나요?</h2>
+        <p>
+          토큰증권 발행은 자금조달 프로젝트이면서 동시에 공시·회계·내부통제 프로젝트입니다.
+          재무·IR 팀이 가장 먼저 할 일은 <strong>발행 대상과 증권 유형을 확정</strong>하는 것입니다.
+          기초자산과 수익구조를 분석해 자본시장법상 증권에 해당하는지, 채무증권·지분증권·수익증권·투자계약증권 중 무엇에 가까운지를 정하면
+          공시 의무, 투자자 모집 경로, 회계 처리, 유통 가능 시장이 함께 결정됩니다.
+        </p>
+
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr>
+                <th scope="col">업무 영역</th>
+                <th scope="col">준비할 항목</th>
+                <th scope="col">확인할 기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">증권성·구조 판단</th>
+                <td>기초자산, 수익구조, 권리 내용, 발행·유통 주체 분리 여부</td>
+                <td>자본시장법상 증권 정의와 증권 유형. 발행·유통 분리 원칙</td>
+              </tr>
+              <tr>
+                <th scope="row">공시·IR</th>
+                <td>증권신고서, 투자설명서, 사업·자산 관련 공시, 정기 보고 체계</td>
+                <td>공모 시 증권신고서 제출 의무(자본시장법 제119조). 투자계약증권은 금액과 관계없이 제출 대상</td>
+              </tr>
+              <tr>
+                <th scope="row">회계·세무</th>
+                <td>발행 증권의 부채·자본 분류, 발행비용, 이자·배당 지급 처리, 내부회계관리제도 편입</td>
+                <td>감사인·회계 전문가와 사전 협의. 기존 사채·수익증권 회계 기준과의 정합성</td>
+              </tr>
+              <tr>
+                <th scope="row">투자자 모집·계약</th>
+                <td>모집 대상(전문·일반투자자), 모집 경로, 청약·배정·대금 납입 절차, 투자자 보호 장치</td>
+                <td>증권사 등 인가받은 투자중개업자 또는 조각투자 발행 스몰라이선스. 인가 없는 중개 금지</td>
+              </tr>
+              <tr>
+                <th scope="row">자금 사용·성과 관리</th>
+                <td>조달 자금의 사용 계획, 수익 배분 기준, 기초자산 모니터링, 투자자 보고 일정</td>
+                <td>투자설명서와 실제 사용 내역의 일치. 정기 보고·공시 일정</td>
+              </tr>
+              <tr>
+                <th scope="row">내부통제·리스크</th>
+                <td>이해상충 관리, 발행·유통 분리, 스마트컨트랙트 변경 통제, 분산원장 요건 상시 점검</td>
+                <td>전자증권법·전자등록업무규정, 내부통제 기준. 사고 대응 계획</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bl-hint">표는 일반적인 실무 점검 항목입니다. 구체적인 공시·회계·세무 처리는 전문가 검토를 거쳐야 합니다.</p>
+
+        <p>
+          IR 관점에서는 <strong>“토큰증권 발행이 기존 재무제표와 주주가치에 어떤 영향을 주는가”</strong>를 먼저 설명할 수 있어야 합니다.
+          조달 자금이 부채로 분류되는지 자본으로 분류되는지, 이자·배당이 어떤 주기로 지급되는지, 기존 주주와 투자자의 권리가 어떻게 나뉘는지에 따라
+          투자자와 주주의 판단이 달라집니다. 발행 전에 이 질문에 답하는 내부 문서와 IR 자료를 준비해 두면,
+          시행령 확정 이후 공시·투자자 모집 단계에서 속도를 낼 수 있습니다.
+        </p>
+
+        <h2 id="q5">유통 구조와 거래 한도는 어떻게 확인하나요?</h2>
+        <p>
+          금융위원회의 정책방향은 토큰증권만을 위한 별도 인가체계를 신설하지 않는 것입니다.
+          이미 금융투자업 인가를 받았다면 해당 인가의 업무범위 안에서 토큰증권을 취급할 수 있고,
+          장외거래소가 토큰증권 거래를 지원하려면 금융감독원과 사전협의를 거치도록 했습니다.
+          다만 채무증권에 대해서는 일반투자자도 거래할 수 있는 <strong>장외거래소 인가단위(2o-11-1)</strong>를 새로 신설하고 최저자기자본을 60억 원으로 정했습니다.
+        </p>
+        <p>
+          투자자 보호 장치는 <strong>거래한도</strong>로 구체화됐습니다. 시행령 개정안은 일반투자자의 거래한도를 장외거래소별
+          <strong>연간 순매수 금액(총매수 금액에서 총매도 금액을 뺀 금액) 1억 원</strong>으로 정했습니다.
+          순매수 기준이므로 보유 증권을 매도한 금액만큼은 다시 매수할 수 있지만, 장외거래소는 투자자별 순매수 금액을 상시 집계·관리할 수 있는 시스템을 갖춰야 합니다.
+          금융위원회는 시장 정착 추이와 투자자 보호 상황을 보아 한도의 적절성을 계속 검토하겠다고 밝혔습니다.
+          한편 투자계약증권의 장외거래소 인가단위는 보완 연구를 거쳐 신설 여부를 검토하기로 해 이번 개정안에는 포함되지 않았습니다.
+        </p>
+        <p>
+          사업 구조에 직접 영향을 주는 원칙이 <strong>발행·유통 분리</strong>입니다.
+          장외거래소 운영자나 그 특수관계인이 발행인·인수인·주선인·발행 위탁자인 채무증권은 중개할 수 없고, 자기계약도 금지됩니다.
+          “발행부터 상장·거래까지 한 회사가 다 한다”는 모델을 그렸다면 지배구조와 계열 분리를 처음부터 다시 설계해야 할 수 있습니다.
+        </p>
+
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">입법예고안·정책방향 기준</th>
+                <th scope="col">재무·IR 팀 확인 사항</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">인가 체계</th>
+                <td>토큰증권 전용 인가 신설 없음. 기존 금융투자업 인가 범위 내 취급. 장외거래소는 금감원 사전협의</td>
+                <td>협업할 증권사·장외거래소의 인가 범위 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">일반투자자 한도</th>
+                <td>장외거래소별 연간 순매수 1억 원(입법예고안)</td>
+                <td>투자자 구성과 모집 규모를 한도 안에서 설계</td>
+              </tr>
+              <tr>
+                <th scope="row">채무증권 장외거래소</th>
+                <td>인가단위 2o-11-1 신설, 최저자기자본 60억 원</td>
+                <td>공모 토큰채권 발행 계획이 있다면 유통 경로 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">투자계약증권 유통</th>
+                <td>장외거래소 인가단위는 이번 개정안에 미포함. 보완 연구 후 검토</td>
+                <td>투자계약증권 유통은 별도 제도 진행 상황 모니터링</td>
+              </tr>
+              <tr>
+                <th scope="row">발행·유통 분리</th>
+                <td>운영자·특수관계인이 발행·인수·주선한 채무증권 중개 금지, 자기계약 금지</td>
+                <td>그룹 내 발행사와 거래소 역할 분리 여부 점검</td>
+              </tr>
+              <tr>
+                <th scope="row">거래 개시 시점</th>
+                <td>KDX·넥스체인지 본인가 절차 진행 중(2026년 12월 기준)</td>
+                <td>시행일과 실제 거래 가능 시점을 나눠 시나리오 작성</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bl-hint">표는 2026년 12월까지 공개된 금융위원회 발표와 보도를 기준으로 정리한 것입니다. 최종 시행령·감독규정을 확인해야 합니다.</p>
+
+        <h2 id="q6">포스텍 12기 12주 커리큘럼은 STO 준비를 어떻게 다루나요?</h2>
+        <p>
+          제도가 시행되기 전에 구조를 설계하려면 <strong>제도의 문법</strong>과 <strong>현업의 판단</strong>을 함께 알아야 합니다.
+          포스텍 블록체인 및 디지털자산 전문가과정 12기는 1기부터 11기까지 이어온 과정으로,
+          학문적 이해에서 출발해 산업계의 흐름과 비즈니스 변화에 초점을 맞춥니다.
+          <strong>2027년 3월 17일(수)부터 6월 9일(수)까지 매주 수요일</strong> 진행하며, 5월 5일(수)은 어린이날 공휴일이라 8회차는 5월 6일(목)에 열립니다.
+          12회차 워크숍·IR Day는 5월 28일(금) 오후 2시부터 6시까지 따로 진행합니다.
+        </p>
+
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr>
+                <th scope="col">STO 준비의 질문</th>
+                <th scope="col">회차 · 일자</th>
+                <th scope="col">강의 주제</th>
+                <th scope="col">강사</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">토큰증권·RWA 발행 구조는 어떻게 설계하나</th>
+                <td>4회 4.07(수)</td>
+                <td>디지털금융의 미래와 STO, RWA</td>
+                <td>김종협 (파라메타 대표)</td>
+              </tr>
+              <tr>
+                <th scope="row">정산·유동성의 판은 어떻게 바뀌나</th>
+                <td>5회 4.14(수)</td>
+                <td>리더들이 알아야 할 스테이블코인 이야기</td>
+                <td>박재현 (『코어 스테이블코인』 저자)</td>
+              </tr>
+              <tr>
+                <th scope="row">시장과 자금 흐름은 어떤 데이터로 읽나</th>
+                <td>6회 4.21(수)</td>
+                <td>Digital Asset Market Analysis with On-chain Data</td>
+                <td>주기영 (크립토퀀트 대표)</td>
+              </tr>
+              <tr>
+                <th scope="row">글로벌 시장의 기준은 무엇인가</th>
+                <td>7회 4.28(수)</td>
+                <td>글로벌 디지털자산 시장의 현황</td>
+                <td>스티브 영 킴 (바이낸스 APAC 사업개발이사)</td>
+              </tr>
+              <tr>
+                <th scope="row">발행·유통의 법적 틀은 어떻게 잡나</th>
+                <td>13회 6.02(수)</td>
+                <td>대한민국이 디지털자산이다: 새로운 법체계의 모색</td>
+                <td>구태언 (법무법인 린 TMT그룹 총괄변호사)</td>
+              </tr>
+              <tr>
+                <th scope="row">수탁·키 관리는 어떻게 준비하나</th>
+                <td>11회 5.26(수)</td>
+                <td>디지털자산 커스터디 현재와 미래</td>
+                <td>조진석 (KODA 대표)</td>
+              </tr>
+              <tr>
+                <th scope="row">우리 사업의 IR 피치는 어떻게 준비하나</th>
+                <td>12회 5.28(금)</td>
+                <td>워크숍·IR Day (원우회 주관) — 후원사 VC 3인 심사, 15분 발표 + 10분 Q&amp;A</td>
+                <td>원우회·후원사 VC</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bl-hint">표는 좌우로 밀어서 볼 수 있습니다. 커리큘럼과 일정, 강사진은 상황에 따라 일부 변경될 수 있습니다.</p>
+
+        <p>
+          1회 입학식에서는 민병덕 국회의원이 디지털자산 정책에 관한 개강 특강으로 12주를 엽니다.
+          1회부터 3회까지는 화폐의 역사와 블록체인의 원리, 블록체인 기술과 응용을 다루는 기초 다지기 파트이고,
+          8회차부터 11회차까지는 블록체인 응용, AI 에이전트와 블록체인 융합, 커스터디를 다루는 응용과 미래 파트입니다.
+          12회차 <strong>워크숍·IR Day</strong>는 블록체인 프로젝트나 창업을 준비하는 수강생에게 후원사 VC들 앞에서 발표 기회를 제공하며,
+          후원사 VC 3인이 심사하고 15분 PPT 발표와 10분 Q&amp;A로 진행됩니다.
+          수료 조건을 충족하면 <strong>포스텍 총장 명의의 수료증</strong>, <strong>포스텍 총동창회 준회원 자격</strong>, <strong>블록체인투데이 매거진 1년 구독권</strong>이 주어집니다.
+        </p>
+        <div class="bl-note-band">
+          <b>변동 안내</b> — 커리큘럼과 일정, 강사진은 상황에 따라 일부 변경될 수 있습니다. 8회차는 5월 5일(수) 어린이날 공휴일로 5월 6일(목)에 진행됩니다. 수강료는 문의 시 안내합니다.
+        </div>
+
+        <div class="bl-facts" role="list" aria-label="12기 교육 안내 요약">
+          <div class="bl-fact" role="listitem">
+            <p class="bl-fact__k">개강</p>
+            <p class="bl-fact__v">2027. 3. 17(수)</p>
+            <p class="bl-fact__s">3.17 ~ 6.9 · 매주 수요일</p>
+          </div>
+          <div class="bl-fact" role="listitem">
+            <p class="bl-fact__k">시간</p>
+            <p class="bl-fact__v">19:00~21:00 강의</p>
+            <p class="bl-fact__s">18:00~19:00 도시락 석식</p>
+          </div>
+          <div class="bl-fact" role="listitem">
+            <p class="bl-fact__k">장소</p>
+            <p class="bl-fact__v">한국컨퍼런스센터 9층</p>
+            <p class="bl-fact__s">서울 서초구 강남대로53길 8</p>
+          </div>
+          <div class="bl-fact" role="listitem">
+            <p class="bl-fact__k">IR Day</p>
+            <p class="bl-fact__v">2027. 5. 28(금)</p>
+            <p class="bl-fact__s">오후 2~6시 · VC 3인 심사</p>
+          </div>
+          <div class="bl-fact" role="listitem">
+            <p class="bl-fact__k">수강료</p>
+            <p class="bl-fact__v">문의 시 안내</p>
+            <p class="bl-fact__s">사전 문의 폼 · 이메일 접수</p>
+          </div>
+        </div>
+
+        <p>
+          지원 전에 세 가지를 준비해 두면 좋습니다.
+          첫째, <strong>우리 회사의 발행 후보 자산과 구조 질문 하나</strong> — 어떤 자산을, 어떤 증권 유형으로, 누구에게 모집할 것인지 한 문장으로 적어 봅니다.
+          둘째, <strong>일정 확보</strong> — 2027년 3월 17일부터 6월 9일까지 매주 수요일 저녁, 5월 28일(금) IR Day와 6월 9일(수) 수료식을 비워 둡니다.
+          셋째, <strong>문의·접수</strong> — 사이트의 사전 문의·신청 폼에 관심을 남기거나 <a href="mailto:blockchain.info@postech.ac.kr">blockchain.info@postech.ac.kr</a>로 연락합니다.
+        </p>
+        <p>
+          12기 사전 문의·신청은 <a href="../#apply">포스텍 블록체인 및 디지털자산 전문가과정 12기 사전 신청 페이지</a>에서 접수합니다.
+          수강료와 등록 절차는 문의 시 안내하며, 장소는 서울 서초구 강남대로53길 8 한국컨퍼런스센터 9층이고 주차는 지원되지 않으므로 대중교통 이용을 권장합니다.
+        </p>
+
+        <h2 id="faq" class="bl-h2--plain">자주 묻는 질문</h2>
+        <div class="bl-faq">
+          <details>
+            <summary>토큰증권(STO) 제도는 언제 시행되나요?</summary>
+            <div class="bl-a">개정 전자증권법(법률 제21318호)과 자본시장법(법률 제21324호)이 2026년 1월 15일 국회 본회의를 통과해 2월 3일 공포됐고, 토큰증권 관련 핵심 규정은 <strong>2027년 2월 4일 시행 예정</strong>입니다. 투자계약증권에 자본시장법을 전부 적용하는 개정 규정은 2026년 2월 3일부터 이미 시행 중입니다. 하위법규는 2026년 10월 2일부터 11월 11일까지 입법예고를 거쳤으며 최종 확정 내용은 달라질 수 있습니다.</div>
+          </details>
+          <details>
+            <summary>토큰증권을 발행하려면 증권신고서를 내야 하나요?</summary>
+            <div class="bl-a">토큰증권은 자본시장법상 증권이므로 공모로 투자자를 모집하려면 <strong>증권신고서를 제출하고 공시 의무를 이행</strong>해야 합니다. 투자계약증권은 모집 금액과 관계없이 증권신고서 제출 대상입니다. 투자중개업 인가 없이 토큰증권 중개 영업을 하면 무인가 영업으로 법 위반이 됩니다.</div>
+          </details>
+          <details>
+            <summary>발행인계좌관리기관으로 직접 등록하려면 어떤 요건이 필요한가요?</summary>
+            <div class="bl-a">2026년 10월 입법예고안 기준으로 <strong>최저자기자본 40억 원</strong>, 계좌관리 전문인력 1명, 내부통제 전문인력 1명, 전산 전문인력 2명과 전산·보안 설비, 이해상충 관리체계 등을 갖춰 등록해야 합니다. 등록 후 6개월 이내에 업무를 시작하고 최저자기자본의 70% 이상을 유지해야 하며, 관리 계좌의 초과분 해소를 위한 적립금도 요구됩니다. 자기 발행 증권만 분산원장으로 관리할 수 있고, 분산원장은 전자등록기관 외 2개 이상의 계좌관리기관이 함께 참여해야 합니다.</div>
+          </details>
+          <details>
+            <summary>일반투자자는 토큰증권을 얼마까지 거래할 수 있나요?</summary>
+            <div class="bl-a">자본시장법 시행령 개정안은 일반투자자의 거래한도를 장외거래소별 <strong>연간 순매수 금액(총매수 금액에서 총매도 금액을 뺀 금액) 기준 1억 원</strong>으로 정했습니다. 이는 입법예고안이므로 최종 시행령에서 달라질 수 있습니다. 장외거래소는 투자자별 순매수 금액을 상시 집계·관리할 수 있는 시스템과 운영체계를 갖춰야 합니다.</div>
+          </details>
+          <details>
+            <summary>포스텍 12기에서는 STO 발행·유통 실무를 다루나요?</summary>
+            <div class="bl-a">포스텍 블록체인 및 디지털자산 전문가과정 12기 공개 커리큘럼에는 <strong>4회(4.07) 디지털금융의 미래와 STO, RWA</strong>(김종협 파라메타 대표), 5회(4.14) 스테이블코인(박재현), 6회(4.21) 온체인 데이터(주기영), 7회(4.28) 글로벌 디지털자산 시장(스티브 영 킴), 11회(5.26) 디지털자산 커스터디(조진석), 13회(6.02) 새로운 법체계(구태언) 회차가 있습니다. <strong>12회차 워크숍·IR Day(2027년 5월 28일 금요일 오후 2~6시)</strong>는 후원사 VC 3인 심사로 발표가 진행됩니다. 일정과 장소, 수료 조건, 수강료 문의 방법은 본문에서 안내합니다.</div>
+          </details>
+        </div>
+
+        <div class="bl-note-band">
+          <b>이 글의 기준</b> — 금융위원회 「토큰증권 도입 및 투자계약증권 유통을 위한 전자증권법·자본시장법 개정안 국회 본회의 통과」(2026-01-15) · 「민·관 합동 토큰증권 협의체 Kick-off 회의 개최」(2026-03-04) · 「토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고」(2026-10-01) · 토큰증권 정책방향(2026-09-04) · 토큰증권 관련 입법예고안 해설과 2026년 12월 언론 보도. 법률·회계·세무 판단과 하위법규의 최종 내용은 전문가 검토와 금융위원회 확정안을 확인해 주세요.
+        </div>
+
+        <div class="bl-endcta">
+          <p class="bl-endcta__k">POSTECH CCBR · Blockchain &amp; Digital Asset Program 12</p>
+          <h2>2027년 3월 17일 개강,<br>포스텍 전문가과정 12기 사전 문의·신청</h2>
+          <p>매주 수요일 19:00~21:00 · 한국컨퍼런스센터 9층 · 12주 과정 + 워크숍·IR Day + 수료식 · 수강료는 문의 시 안내</p>
+          <div class="bl-endcta__actions">
+            <a class="btn btn-primary btn-lg" href="../#apply">12기 사전 신청 <span class="arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-outline btn-lg" href="mailto:blockchain.info@postech.ac.kr">이메일 문의</a>
+          </div>
+        </div>
+
+        <div class="bl-related">
+          <a href="./">← 블로그 목록으로</a>
+          <a class="bl-related__next" href="ai-quantum-digital-asset-governance-leadership-2027.html">AI·양자·디지털자산·거버넌스가 한꺼번에 맞물린다 — 경영자가 지금 물어야 할 질문 →</a>
+        </div>
+
+      </article>
+
+      <aside class="bl-aside" aria-label="12기 과정 요약">
+        <div class="bl-side">
+          <p class="bl-side__k">Program 12</p>
+          <h3>포스텍 블록체인 및<br>디지털자산 전문가과정 12기</h3>
+          <dl>
+            <div><dt>개강</dt><dd>2027. 3. 17(수)</dd></div>
+            <div><dt>기간</dt><dd>3.17 ~ 6.9 · 매주 수요일</dd></div>
+            <div><dt>시간</dt><dd>18:00 석식 · 19:00 강의</dd></div>
+            <div><dt>장소</dt><dd>한국컨퍼런스센터 9층</dd></div>
+            <div><dt>IR Day</dt><dd>2027. 5. 28(금) 14~18시</dd></div>
+            <div><dt>수료</dt><dd>포스텍 총장 명의 수료증</dd></div>
+            <div><dt>수강료</dt><dd>문의 시 안내</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="../#apply">12기 사전 신청</a>
+          <p class="bl-side__mail"><a href="mailto:blockchain.info@postech.ac.kr">blockchain.info@postech.ac.kr</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="brand-word">POSTECH</p>
+        <p class="brand-sub">블록체인 및 디지털자산 전문가과정</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="../#about">과정 소개</a>
+        <a href="../#faculty">강사진</a>
+        <a href="../#curriculum">커리큘럼</a>
+        <a href="../#irday">IR Day</a>
+        <a href="../#benefits">수료 특전</a>
+        <a href="../#guide">교육 안내</a>
+        <a href="../#faq">FAQ</a>
+        <a href="./">블로그</a>
+        <a href="../#apply">사전 신청</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <div>
+        <strong>주최</strong> 포스텍 크립토블록체인연구센터 (CCBR) · <strong>주관</strong> 포스텍 CCBR · 블록체인투데이<br>
+        <strong>문의</strong> <a href="mailto:blockchain.info@postech.ac.kr">blockchain.info@postech.ac.kr</a>
+      </div>
+      <div>
+        Copyright &copy; 2026 포스텍 블록체인 및 디지털자산 전문가과정. All rights reserved.
+      </div>
+    </div>
+    <p class="footer-demo">수강료, 일정, 강사진 등 최종 운영 정보는 포스텍 공식 안내를 확인해 주세요.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
