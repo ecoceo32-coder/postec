@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://postec.ai.kr/blog/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://postec.ai.kr/blog/onchain-data-digital-asset-market-risk-monitoring-guide-2027.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://postec.ai.kr/blog/corporate-digital-asset-custody-wallet-controls-guide-2027.html</loc>
