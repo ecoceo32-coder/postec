@@ -8,9 +8,27 @@
   </url>
   <url>
     <loc>https://postec.ai.kr/blog/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://postec.ai.kr/blog/jung-yushin-fractional-investment-token-securities-postech-12-2027.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://postec.ai.kr/blog/park-jaehyun-core-stablecoin-postech-12-2027.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://postec.ai.kr/blog/kim-jonghyeop-digital-finance-sto-rwa-postech-12-2027.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://postec.ai.kr/blog/hong-wonge-ki-blockchain-technology-applications-postech-12-2027.html</loc>
